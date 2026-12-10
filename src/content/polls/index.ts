@@ -1,4 +1,5 @@
 import { Poll } from "@/types/poll";
+import { pollAIAgentSpendVisibility } from "./ai-agent-spend-visibility";
 import { pollAIOutputCheckingHours } from "./ai-output-checking-hours";
 import { pollMonthEndCloseBottleneck } from "./month-end-close-bottleneck";
 import { pollAIFinanceUseCase } from "./ai-finance-use-case";
@@ -19,6 +20,7 @@ import { pollAIPriorityFinanceFunction } from "./ai-priority-finance-function";
  * /polls/[pollId] and keep their live Firestore tallies.
  */
 export const allPolls: Poll[] = [
+  pollAIAgentSpendVisibility,
   pollAIOutputCheckingHours,
   pollMonthEndCloseBottleneck,
   pollAIFinanceUseCase,
