@@ -1,15 +1,14 @@
 // Claude 101 course content for /courses.
 //
 // To publish a video:
-//   1. Prepare it for fast loading (moves the index to the front, lighter audio,
-//      keeps the picture untouched) and add a cover image:
-//        ffmpeg -i in.mp4 -c:v copy -c:a aac -b:a 96k -movflags +faststart public/course-videos/claude-101-mX-vY.mp4
-//        ffmpeg -ss 20 -i public/course-videos/claude-101-mX-vY.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 public/course-videos/claude-101-mX-vY-poster.jpg
-//   2. Set `status: "live"`, `videoUrl`, `poster` and `duration` on that video.
+//   1. Upload it to the YouTube channel (https://www.youtube.com/@CFOAIHub) and add
+//      a cover image for the /courses page from your local copy:
+//        ffmpeg -ss 20 -i claude-101-mX-vY.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 public/course-videos/claude-101-mX-vY-poster.jpg
+//   2. Set `status: "live"`, `youtubeId`, `poster` and `duration` on that video.
 //   Each live video gets its own page at /courses/<slug>. The slug is made from
 //   the title. Once a video's link has been shared, set `slug` by hand before
 //   changing its title, so the old link keeps working.
-//   Files in /course-videos are cached for a year, so a changed video needs a new file name.
+//   Files in /course-videos are cached for a year, so a changed cover image needs a new file name.
 // Videos marked "coming-soon" (and modules with no live video) show blurred and locked.
 
 export type LessonStatus = "live" | "coming-soon";
@@ -23,8 +22,8 @@ export interface CourseLesson {
   topics: string[];
   status: LessonStatus;
   duration?: string;
-  /** Path in /public, e.g. /course-videos/claude-101-m1-v1.mp4 */
-  videoUrl?: string;
+  /** YouTube video ID, e.g. "cEdz3Dy6knk" from https://youtu.be/cEdz3Dy6knk. The page plays this. */
+  youtubeId?: string;
   /** Cover image shown before the video plays. */
   poster?: string;
   /** One line shown under the title. */
@@ -83,7 +82,7 @@ export const courseModules: CourseModule[] = [
       title: "Meet Claude, your new analyst",
       status: "live",
       duration: "4:30",
-      videoUrl: "/course-videos/claude-101-m1-v1.mp4",
+      youtubeId: "cEdz3Dy6knk",
       poster: "/course-videos/claude-101-m1-v1-poster.jpg",
       topics: [
         "What Claude is and who makes it",
@@ -105,7 +104,7 @@ export const courseModules: CourseModule[] = [
       ],
       status: "live",
       duration: "4:31",
-      videoUrl: "/course-videos/claude-101-m1-v2.mp4",
+      youtubeId: "J-KTGpR3LZk",
       poster: "/course-videos/claude-101-m1-v2-poster.jpg",
       topics: [
         "A tour of the chat screen",
@@ -141,7 +140,7 @@ export const courseModules: CourseModule[] = [
       ],
       status: "live",
       duration: "4:23",
-      videoUrl: "/course-videos/claude-101-m1-v3.mp4",
+      youtubeId: "-opjKWmQudk",
       poster: "/course-videos/claude-101-m1-v3-poster.jpg",
       topics: [
         "Real files: Excel, Word and slides",
@@ -338,4 +337,3 @@ export function lessonHref(lesson: CourseLesson): string {
 }
 
 export { SITE_URL } from "@/lib/site";
-export const INTRO_VIDEO = "/course-videos/cfo-ai-hub-intro.mp4";

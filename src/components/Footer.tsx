@@ -140,6 +140,16 @@ export default function Footer() {
                 Contact Us
               </a>
             </li>
+            <li>
+              <a
+                href="https://www.youtube.com/@CFOAIHub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-on-primary/70 hover:text-white transition-colors font-medium"
+              >
+                YouTube
+              </a>
+            </li>
           </ul>
         </div>
       </div>

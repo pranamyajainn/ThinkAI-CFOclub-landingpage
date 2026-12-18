@@ -5,12 +5,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight, Clock, Lock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CoursePlayer from "@/components/courses/CoursePlayer";
 import ShareButtons from "@/components/courses/ShareButtons";
 import TaskResources from "@/components/courses/TaskResources";
 import { ModuleList } from "@/components/courses/CourseOutline";
 import {
-  INTRO_VIDEO,
   SITE_URL,
   courseName,
   getLiveLessonBySlug,
@@ -53,7 +51,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: path,
       siteName: "CFO AI Hub",
       images: lesson.poster ? [{ url: lesson.poster, width: 1280, height: 720 }] : undefined,
-      videos: lesson.videoUrl ? [{ url: lesson.videoUrl, type: "video/mp4", width: 1920, height: 1080 }] : undefined,
+      videos: lesson.youtubeId
+        ? [{ url: `https://www.youtube.com/embed/${lesson.youtubeId}`, type: "text/html", width: 1280, height: 720 }]
+        : undefined,
     },
     twitter: { card: "summary_large_image", title: lesson.title, description },
   };
@@ -62,18 +62,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CourseVideoPage({ params }: PageProps) {
   const { slug } = await params;
   const found = getLiveLessonBySlug(slug);
-  if (!found || !found.lesson.videoUrl) notFound();
+  if (!found || !found.lesson.youtubeId) notFound();
 
   const { lesson, mod } = found;
   const next = getNextLesson(lesson.id);
   const prev = getPreviousLiveLesson(lesson.id);
   const nextLive = next?.lesson.status === "live";
-
-  const endNote = !next
-    ? `You have finished ${courseName}.`
-    : nextLive
-      ? `Next: ${next.lesson.title}`
-      : `Module ${next.mod.number}, Video ${next.lesson.number} is coming soon.`;
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-on-surface">
@@ -92,18 +86,31 @@ export default async function CourseVideoPage({ params }: PageProps) {
             <span>Video {lesson.number}</span>
           </nav>
 
-          <div data-course-player>
-            <CoursePlayer
-              src={lesson.videoUrl!}
-              poster={lesson.poster}
-              intro={INTRO_VIDEO}
-              title={lesson.title}
-              eyebrow={`Module ${mod.number} · Video ${lesson.number}`}
-              duration={lesson.duration}
-              endNote={endNote}
-              autoPlay
+          {/* Plays from YouTube, so every play counts as a view on the channel. rel=0 keeps end suggestions on our channel. */}
+          <div
+            data-course-player
+            className="relative w-full aspect-video overflow-hidden bg-primary rounded-2xl sm:rounded-3xl ring-1 ring-primary/10 shadow-[0_24px_60px_-20px_rgba(0,19,86,0.45)]"
+          >
+            <iframe
+              src={`https://www.youtube.com/embed/${lesson.youtubeId}?rel=0&playsinline=1`}
+              title={`${lesson.title} | ${courseName}, Module ${mod.number}, Video ${lesson.number}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full border-0"
             />
           </div>
+          <p className="mt-3 text-sm text-text-muted">
+            Questions or feedback?{" "}
+            <a
+              href={`https://www.youtube.com/watch?v=${lesson.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-2 hover:text-secondary transition-colors"
+            >
+              Leave a comment on YouTube
+            </a>
+          </p>
 
           <div className="mt-10 sm:mt-12 grid gap-12 lg:gap-16 lg:grid-cols-[minmax(0,1fr)_340px]">
             {/* About this video */}
