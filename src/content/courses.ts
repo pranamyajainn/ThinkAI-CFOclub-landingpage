@@ -50,6 +50,9 @@ export interface CourseModule {
 
 export const courseName = "Claude 101";
 
+/** Course cover, same picture as the YouTube playlist. Shown on /courses and used when the page is shared. */
+export const courseCover = "/course-videos/claude-101-course-cover.jpg";
+
 type LessonInput = Omit<CourseLesson, "id" | "number" | "status" | "slug"> &
   Partial<Pick<CourseLesson, "status" | "slug">>;
 

@@ -6,7 +6,7 @@ import { ArrowRight, Check, Clock, Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CourseOutline } from "@/components/courses/CourseOutline";
-import { SITE_URL, courseModules, courseName, getLiveLessons, lessonHref } from "@/content/courses";
+import { SITE_URL, courseCover, courseModules, courseName, getLiveLessons, lessonHref } from "@/content/courses";
 
 const description =
   "Claude 101 from CFO AI Hub: short videos that show finance leaders how to use Claude for real finance work, from the first conversation to checking the numbers.";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: "/courses",
-    images: [{ url: "/course-videos/claude-101-course-cover.jpg", width: 1280, height: 720 }],
+    images: [{ url: courseCover, width: 1280, height: 720 }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -38,31 +38,51 @@ export default function CoursesPage() {
       <main className="flex-grow">
         {/* Intro */}
         <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
-              {courseName} · A CFO AI Hub course
-            </p>
-            <h1 className="mt-4 max-w-3xl text-[2.6rem] sm:text-6xl md:text-7xl font-bold font-display tracking-tight leading-[1.02] text-on-surface">
-              Claude for <span className="text-gradient-primary">finance leaders</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg sm:text-xl text-on-surface-variant leading-relaxed">
-              Short videos that show you how to use Claude for real finance work, from your first conversation to
-              checking the numbers.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              {live[0] && (
-                <Link
-                  href={lessonHref(live[0].lesson)}
-                  className="inline-flex items-center gap-2.5 h-12 pl-5 pr-6 rounded-full bg-primary text-white font-semibold hover:bg-primary-container transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary-container/40"
-                >
-                  <Play className="w-4 h-4 fill-white" />
-                  Start watching
-                </Link>
-              )}
-              <p className="text-sm text-text-muted">
-                {courseModules.length} modules · {totalVideos} short videos · new videos added one at a time
+          <div className="max-w-6xl mx-auto grid items-center gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+                {courseName} · A CFO AI Hub course
               </p>
+              <h1 className="mt-4 max-w-3xl text-[2.6rem] sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl font-bold font-display tracking-tight leading-[1.02] text-on-surface">
+                Claude for <span className="text-gradient-primary">finance leaders</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg sm:text-xl text-on-surface-variant leading-relaxed">
+                Short videos that show you how to use Claude for real finance work, from your first conversation to
+                checking the numbers.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                {live[0] && (
+                  <Link
+                    href={lessonHref(live[0].lesson)}
+                    className="inline-flex items-center gap-2.5 h-12 pl-5 pr-6 rounded-full bg-primary text-white font-semibold hover:bg-primary-container transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary-container/40"
+                  >
+                    <Play className="w-4 h-4 fill-white" />
+                    Start watching
+                  </Link>
+                )}
+                <p className="text-sm text-text-muted">
+                  {courseModules.length} modules · {totalVideos} short videos · new videos added one at a time
+                </p>
+              </div>
             </div>
+
+            {/* Course cover: same picture as the YouTube playlist */}
+            {live[0] && (
+              <Link
+                href={lessonHref(live[0].lesson)}
+                aria-label={`Start ${courseName} with video 1: ${live[0].lesson.title}`}
+                className="group relative block aspect-video rounded-[24px] overflow-hidden bg-primary shadow-[0_30px_60px_-30px_rgba(0,19,86,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary-container/40"
+              >
+                <Image
+                  src={courseCover}
+                  alt=""
+                  fill
+                  preload
+                  sizes="(min-width: 1152px) 510px, (min-width: 1024px) 44vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </Link>
+            )}
           </div>
         </section>
 
@@ -80,7 +100,6 @@ export default function CoursesPage() {
                       src={featured.lesson.poster}
                       alt=""
                       fill
-                      preload
                       sizes="(min-width: 1152px) 640px, (min-width: 1024px) 56vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />

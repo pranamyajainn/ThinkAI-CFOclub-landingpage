@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Lock, Play } from "lucide-react";
 import type { CourseLesson, CourseModule } from "@/content/courses";
@@ -8,7 +9,7 @@ function pad(n: number) {
   return n.toString().padStart(2, "0");
 }
 
-/** One video row. Live videos link to their page; others are blurred and locked. */
+/** One video row. Live videos link to their page, with their cover on /courses; others are blurred and locked. */
 function LessonRow({
   lesson,
   mod,
@@ -39,28 +40,56 @@ function LessonRow({
   }
 
   const current = lesson.id === currentId;
+  const cover = compact ? undefined : lesson.poster;
   return (
     <li>
       <Link
         href={lessonHref(lesson)}
         aria-current={current ? "page" : undefined}
-        className={`group flex items-center gap-4 ${pad_y} px-3 rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container ${
+        className={`group flex items-center ${cover ? "gap-3.5 sm:gap-5 py-2.5" : `gap-4 ${pad_y}`} px-3 rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container ${
           current ? "bg-primary text-white" : "hover:bg-surface-container-low"
         }`}
       >
         <span
-          className={`w-8 flex-shrink-0 text-xs font-semibold tabular-nums ${current ? "text-white/60" : "text-secondary"}`}
+          className={`w-8 flex-shrink-0 text-xs font-semibold tabular-nums ${current ? "text-white/60" : "text-secondary"} ${
+            cover ? "hidden sm:block" : ""
+          }`}
         >
           {code}
         </span>
-        <span className="flex-grow min-w-0 text-[15px] font-semibold leading-snug">{lesson.title}</span>
+        {cover && (
+          <span className="relative block w-32 sm:w-44 aspect-video flex-shrink-0 rounded-lg overflow-hidden bg-primary ring-1 ring-primary/10">
+            <Image
+              src={cover}
+              alt=""
+              fill
+              sizes="(min-width: 640px) 176px, 128px"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+          </span>
+        )}
+        <span
+          className={`flex-grow min-w-0 font-semibold leading-snug ${cover ? "text-[15px] sm:text-[17px]" : "text-[15px]"}`}
+        >
+          {cover && <span className="sm:hidden block mb-0.5 text-xs tabular-nums text-secondary">{code}</span>}
+          {lesson.title}
+          {cover && lesson.duration && (
+            <span className="sm:hidden block mt-0.5 text-xs font-normal tabular-nums text-text-muted">{lesson.duration}</span>
+          )}
+        </span>
         {lesson.duration && (
-          <span className={`text-xs tabular-nums flex-shrink-0 ${current ? "text-white/70" : "text-text-muted"}`}>
+          <span
+            className={`text-xs tabular-nums flex-shrink-0 ${current ? "text-white/70" : "text-text-muted"} ${
+              cover ? "hidden sm:inline" : ""
+            }`}
+          >
             {lesson.duration}
           </span>
         )}
         <span
-          className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-colors ${
+          className={`flex-shrink-0 items-center justify-center w-8 h-8 rounded-full transition-colors ${
+            cover ? "hidden sm:flex" : "flex"
+          } ${
             current
               ? "bg-secondary-container text-white"
               : "bg-secondary-container/12 text-secondary group-hover:bg-secondary-container group-hover:text-white"
