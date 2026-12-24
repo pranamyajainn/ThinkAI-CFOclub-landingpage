@@ -46,7 +46,7 @@ function LessonRow({
       <Link
         href={lessonHref(lesson)}
         aria-current={current ? "page" : undefined}
-        className={`group flex items-center ${cover ? "gap-3.5 sm:gap-5 py-2.5" : `gap-4 ${pad_y}`} px-3 rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container ${
+        className={`group flex items-center ${cover ? "gap-3.5 sm:gap-4 lg:gap-5 py-2.5" : `gap-4 ${pad_y}`} px-3 rounded-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container ${
           current ? "bg-primary text-white" : "hover:bg-surface-container-low"
         }`}
       >
@@ -58,12 +58,12 @@ function LessonRow({
           {code}
         </span>
         {cover && (
-          <span className="relative block w-32 sm:w-44 aspect-video flex-shrink-0 rounded-lg overflow-hidden bg-primary ring-1 ring-primary/10">
+          <span className="relative block w-32 sm:w-36 lg:w-44 aspect-video flex-shrink-0 rounded-lg overflow-hidden bg-primary ring-1 ring-primary/10">
             <Image
               src={cover}
               alt=""
               fill
-              sizes="(min-width: 640px) 176px, 128px"
+              sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 128px"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
           </span>
@@ -109,7 +109,7 @@ export function CourseOutline({ modules }: { modules: CourseModule[] }) {
       {modules.map((mod) => {
         const live = isModuleLive(mod);
         return (
-          <section key={mod.id} className="grid gap-4 md:gap-10 md:grid-cols-[240px_minmax(0,1fr)] py-8 md:py-10">
+          <section key={mod.id} className="grid gap-4 md:gap-10 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)] py-8 md:py-10">
             <div>
               <p className="font-display font-bold text-5xl leading-none text-primary/[0.12] tabular-nums">
                 {pad(mod.number)}
