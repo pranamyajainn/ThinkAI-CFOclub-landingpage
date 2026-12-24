@@ -187,7 +187,7 @@ export default function TaskResources({ task, taskTip, sampleData, sampleDataNot
                         <span className="block font-semibold text-[15px] text-on-surface group-hover:text-secondary transition-colors">
                           {r.title}
                         </span>
-                        <span className="mt-0.5 block text-xs text-text-muted">Anthropic Help Center</span>
+                        <span className="mt-0.5 block text-xs text-text-muted">From Anthropic</span>
                       </span>
                       <ArrowUpRight className="w-4 h-4 mt-1 flex-shrink-0 text-text-muted group-hover:text-secondary transition-colors" />
                     </a>

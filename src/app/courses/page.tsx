@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: "/courses",
-    images: [{ url: "/course-videos/claude-101-m1-v1-poster.jpg", width: 1280, height: 720 }],
+    images: [{ url: "/course-videos/claude-101-course-cover.jpg", width: 1280, height: 720 }],
   },
   twitter: { card: "summary_large_image" },
 };

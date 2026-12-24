@@ -2,8 +2,8 @@
 //
 // To publish a video:
 //   1. Upload it to the YouTube channel (https://www.youtube.com/@CFOAIHub) and add
-//      a cover image for the /courses page from your local copy:
-//        ffmpeg -ss 20 -i claude-101-mX-vY.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 public/course-videos/claude-101-mX-vY-poster.jpg
+//      its cover image: the lesson's YouTube thumbnail as a 1280x720 JPG, saved as
+//        public/course-videos/claude-101-mX-vY-cover.jpg
 //   2. Set `status: "live"`, `youtubeId`, `poster` and `duration` on that video.
 //   Each live video gets its own page at /courses/<slug>. The slug is made from
 //   the title. Once a video's link has been shared, set `slug` by hand before
@@ -83,7 +83,7 @@ export const courseModules: CourseModule[] = [
       status: "live",
       duration: "4:30",
       youtubeId: "cEdz3Dy6knk",
-      poster: "/course-videos/claude-101-m1-v1-poster.jpg",
+      poster: "/course-videos/claude-101-m1-v1-cover.jpg",
       topics: [
         "What Claude is and who makes it",
         "The one rule: Claude drafts, you decide",
@@ -105,7 +105,7 @@ export const courseModules: CourseModule[] = [
       status: "live",
       duration: "4:31",
       youtubeId: "J-KTGpR3LZk",
-      poster: "/course-videos/claude-101-m1-v2-poster.jpg",
+      poster: "/course-videos/claude-101-m1-v2-cover.jpg",
       topics: [
         "A tour of the chat screen",
         "What a good brief contains",
@@ -141,7 +141,7 @@ export const courseModules: CourseModule[] = [
       status: "live",
       duration: "4:23",
       youtubeId: "-opjKWmQudk",
-      poster: "/course-videos/claude-101-m1-v3-poster.jpg",
+      poster: "/course-videos/claude-101-m1-v3-cover.jpg",
       topics: [
         "Real files: Excel, Word and slides",
         "Artifacts: pages and small tools Claude builds in the chat",
@@ -151,15 +151,60 @@ export const courseModules: CourseModule[] = [
     },
     {
       title: "Projects, memory and privacy",
+      slug: "projects-memory-and-privacy",
+      summary: "Every new chat starts from zero. A project briefs Claude once, for every chat inside it.",
+      task: "Click Projects, then New project, and call it Practice. Add the annual report from Lesson 1 to the project knowledge. In the instructions, write three house rules: figures in millions, cite the page for every number, and keep answers under 150 words. Then start a chat in the project and ask for the three biggest risks. Check that Claude followed all three rules.",
+      taskTip: "Use a public annual report. Company data belongs on the plan your firm has approved.",
+      readMore: [
+        { title: "What are projects?", url: "https://support.claude.com/en/articles/9517075-what-are-projects" },
+        {
+          title: "Create and manage projects",
+          url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        },
+        {
+          title: "How chat search and memory work",
+          url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        },
+        { title: "Use incognito chats", url: "https://support.claude.com/en/articles/12260368-use-incognito-chats" },
+        {
+          title: "Change your model improvement privacy setting",
+          url: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+        },
+      ],
+      status: "live",
+      duration: "4:41",
+      youtubeId: "KIQNJESFHXk",
+      poster: "/course-videos/claude-101-m1-v4-cover.jpg",
       topics: [
         "One project for each piece of work",
-        "Adding files and house rules once",
+        "Adding your files and house rules once",
         "How memory works, and where its settings are",
         "Who can see your data",
       ],
     },
     {
       title: "Skills and plugins",
+      slug: "skills-and-plugins",
+      summary: "Finance runs on repeat. Teach Claude a monthly task once, and it does it your way every month.",
+      task: "Open Settings, then Customize, then Skills. Click Add, then Create with Claude. Describe one monthly task in five sentences: the input, the format, the thresholds, the tone, and who reads it. Attach a past example with sample figures, and let Claude build the skill. Then run it once on last month's sample inputs, and compare the draft with the original.",
+      taskTip: "Skills need Code execution and file creation turned on. You did this in Lesson 3: Settings, then Capabilities.",
+      readMore: [
+        { title: "What are skills?", url: "https://support.claude.com/en/articles/12512176-what-are-skills" },
+        { title: "Use skills in Claude", url: "https://support.claude.com/en/articles/12512180-use-skills-in-claude" },
+        {
+          title: "Create a skill by talking to Claude",
+          url: "https://support.claude.com/en/articles/12599426-how-to-create-a-skill-with-claude-through-conversation",
+        },
+        { title: "Use plugins in Claude", url: "https://support.claude.com/en/articles/13837440-use-plugins-in-claude" },
+        {
+          title: "Install the finance plugins",
+          url: "https://support.claude.com/en/articles/13851150-install-financial-services-plugins",
+        },
+      ],
+      status: "live",
+      duration: "4:28",
+      youtubeId: "GtDWNY8t0TU",
+      poster: "/course-videos/claude-101-m1-v5-cover.jpg",
       topics: [
         "What a skill is",
         "Turning a monthly task into a skill",
@@ -168,12 +213,37 @@ export const courseModules: CourseModule[] = [
       ],
     },
     {
-      title: "Connectors and Claude in your tools",
+      title: "Connectors, and Claude in your tools",
+      slug: "connectors-and-claude-in-your-tools",
+      summary: "Stop copying numbers in and out of Excel. Claude can work inside the tools you already use.",
+      task: "If you are on Pro or above, install Claude for Excel. Open the tracker Claude made for you in Lesson 3, and ask Claude to explain one growth formula and the cells it comes from. If you are not on a paid plan yet, attach the tracker in a normal chat and ask the same question.",
+      taskTip: "No tracker yet? Make one with the Lesson 3 task first. It takes five minutes.",
+      readMore: [
+        {
+          title: "Use connectors",
+          url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+        },
+        { title: "Use Claude for Excel", url: "https://support.claude.com/en/articles/12650343-use-claude-for-excel" },
+        { title: "Use Claude for Word", url: "https://support.claude.com/en/articles/14465370-use-claude-for-word" },
+        {
+          title: "Use Claude for PowerPoint",
+          url: "https://support.claude.com/en/articles/13521390-use-claude-for-powerpoint",
+        },
+        { title: "Use Claude for Outlook", url: "https://support.claude.com/en/articles/14855664-use-claude-for-outlook" },
+        {
+          title: "Work across Microsoft 365 apps",
+          url: "https://support.claude.com/en/articles/13892150-work-across-microsoft-365-apps",
+        },
+      ],
+      status: "live",
+      duration: "4:40",
+      youtubeId: "C-DU4wv4E8M",
+      poster: "/course-videos/claude-101-m1-v6-cover.jpg",
       topics: [
-        "What a connector is and what it can reach",
-        "Claude inside Excel",
-        "Connecting only what you need",
-        "A first-week plan: one small task a day",
+        "What a connector is, and what it can reach",
+        "Claude inside Excel, Word, PowerPoint and Outlook",
+        "Why you connect only what you need",
+        "A plan for your first week: one small task a day",
       ],
     },
   ]),
