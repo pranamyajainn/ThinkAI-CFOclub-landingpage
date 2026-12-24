@@ -134,7 +134,7 @@ export default function Footer() {
           <ul className="space-y-2.5">
             <li>
               <a
-                href="mailto:contact@selona.ai"
+                href="mailto:hello@cfoaihub.com"
                 className="text-xs text-on-primary/70 hover:text-white transition-colors font-medium"
               >
                 Contact Us

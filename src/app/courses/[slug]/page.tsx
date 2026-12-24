@@ -185,7 +185,7 @@ export default async function CourseVideoPage({ params }: PageProps) {
                   ) : (
                     <div className="rounded-2xl p-5 bg-surface-container-low/60 sm:text-right">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
-                        <Lock className="w-3.5 h-3.5" /> Up next · coming soon
+                        <Lock className="w-3.5 h-3.5" /> Coming soon for everyone
                       </span>
                       <span className="mt-1 block font-semibold text-on-surface blur-[5px] select-none" aria-hidden="true">
                         {next.lesson.title}

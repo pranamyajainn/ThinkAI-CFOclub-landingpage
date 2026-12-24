@@ -118,8 +118,8 @@ export function CourseOutline({ modules }: { modules: CourseModule[] }) {
               <p className="mt-1 text-sm text-text-muted">
                 {mod.lessons.length} videos
                 {!live && (
-                  <span className="ml-2 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-secondary">
-                    · Coming soon
+                  <span className="mt-1.5 block text-[11px] font-bold uppercase tracking-wider text-secondary">
+                    Coming soon for everyone
                   </span>
                 )}
               </p>
